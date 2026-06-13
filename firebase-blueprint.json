@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "Poster": {
+      "title": "Poster",
+      "description": "A graphic design poster representation",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the poster"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Form", "Typography", "Image"],
+          "description": "The category of the poster"
+        },
+        "description": {
+          "type": "string",
+          "description": "Details about the poster and designer"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "The optimized base64 image representation or URL"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "The Firebase UID of the poster's uploader"
+        },
+        "ownerEmail": {
+          "type": "string",
+          "description": "Uploader email address"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Chronological creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Chronological edit timestamp"
+        }
+      },
+      "required": ["title", "category", "description", "imageUrl", "ownerId", "ownerEmail", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "posters/{posterId}": {
+      "schema": "Poster",
+      "description": "Archived graphic design posters"
+    }
+  }
+}
